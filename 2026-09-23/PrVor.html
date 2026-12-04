@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mein Formular</title>
+    <style>
+        form {
+            background-color: rgb(187, 187, 224);
+            padding-bottom: 3rem;
+            border-radius: 5rem;
+            border-style: solid;
+            text-align: center;
+        }
+        h1{
+            text-align: center;
+        }
+        
+
+        form input {
+            margin-left: 1rem;
+        }
+
+        form label {
+            margin-left: 1rem;
+            font-weight: 300;
+        }
+    </style>
+
+</head>
+
+<body>
+    <form action="mailto:CIO260472@spengergasse.at" method="post" enctype="text/plain">
+        <h1>Formular</h1>
+        <label for="Vorname">Vorname:</label>
+        <br>
+        <input type="text" name="Vorname">
+        <br><br>
+        <label for="Nachname">Nachname:</label>
+        <br>
+        <input type="text" name="Nachname">
+        <br><br>
+        <label for="Geschlecht">Geschlecht:</label>
+        <br>
+        <input type="radio" name="Geschlecht" value="männlich">männlich
+        <br>
+        <input type="radio" name="Geschlecht" value="weiblich">weiblich
+        <br>
+        <input type="radio" name="Geschlecht" value="divers">divers
+        <br>
+        <input type="radio" name="Geschlecht" value="keine">keine Angabe
+        <br><br>
+        <label for="Newsletter">Newsletter abbonieren:</label>
+        <input type="checkbox" name="Newsletter" value="Ja">
+        <br><br>
+        <label for="Wählen Sie Bitte Ihre Interesse aus">Wählen Sie bitte Ihre Interesse aus:</label>
+        <select name="Hobbies">
+            <option value="Musik">Musik</option>
+            <option value="Sport">Sport</option>
+            <option value="Bücher lesen">Bücher lesen</option>
+            <option value="tanzen">tanzen</option>
+            <option value="Keine Angabe">Keine Angabe</option>
+        </select>
+        <br><br>
+        <label for="Sportarten">Sportarten: min. 2 auswählen</label>
+        <select name="Sportarten" multiple>
+            <option value="Fußball">Fußball</option>
+            <option value="Handball">Handball</option>
+            <option value="Tennis">Tennis</option>
+        </select>
+        <br><br><br>
+        <label for="Kommentar">Kommentar:*</label>
+        <textarea name="Kommentar" placeholder="Kommentar einfügen" required></textarea>
+        <br><br>
+        <label for="Nachricht">Nachricht:</label>
+        <textarea name="Nachricht" placeholder="Nachricht einfügen"></textarea>
+        <input type="hidden" name="www.meinFormular.com" value="meinFormular">
+        <br><br>
+        <input type="submit" value="Abschicken">
+        <input type="reset" value="zurücksetzen">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </form>
+
+</body>
+
+</html>
