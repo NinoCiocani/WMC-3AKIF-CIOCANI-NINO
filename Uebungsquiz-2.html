@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Übungsquiz 2 – Webentwicklung 3AKIF</title>
+<style>
+    :root {
+        --bg: #f6f4ef;
+        --card: #ffffff;
+        --text: #222;
+        --muted: #666;
+        --accent: #2f5d9e;
+        --ok: #1f8a4c;
+        --ok-bg: #e5f5eb;
+        --bad: #c0392b;
+        --bad-bg: #fbe9e7;
+        --code: #f1f1f1;
+        --border: #ddd;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #1b1d22; --card: #25282f; --text: #eee; --muted: #aaa;
+            --accent: #7aa7e8; --ok: #5fd38d; --ok-bg: #1e3a2a;
+            --bad: #ff7b6b; --bad-bg: #42231f; --code: #1a1c20; --border: #3a3d45;
+        }
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; background: var(--bg); color: var(--text);
+        font-family: "Segoe UI", Arial, sans-serif; line-height: 1.5;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 24px 16px 80px; }
+    h1 { margin-bottom: 4px; }
+    .sub { color: var(--muted); margin-top: 0; }
+    .card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 10px; padding: 18px 20px; margin: 18px 0;
+    }
+    .card h2 { font-size: 1.1rem; margin: 0 0 8px; }
+    .points { float: right; font-weight: bold; color: var(--muted); }
+    pre {
+        background: var(--code); padding: 10px 12px; border-radius: 6px;
+        overflow-x: auto; font-size: 0.9rem; margin: 8px 0;
+    }
+    code { font-family: Consolas, monospace; background: var(--code); padding: 0 3px; border-radius: 3px; }
+    pre code { background: none; padding: 0; }
+    label.opt {
+        display: flex; gap: 10px; align-items: flex-start;
+        padding: 7px 10px; border-radius: 6px; cursor: pointer; margin: 3px 0;
+        border: 1px solid transparent;
+    }
+    label.opt:hover { background: var(--code); }
+    label.opt input { margin-top: 5px; transform: scale(1.2); }
+    label.opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+    label.opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+    .mark { margin-left: auto; font-weight: bold; white-space: nowrap; }
+    .explain {
+        display: none; margin-top: 10px; padding: 10px 12px;
+        border-left: 4px solid var(--accent); background: var(--code); border-radius: 4px;
+    }
+    .show .explain { display: block; }
+    button {
+        font-size: 1rem; padding: 10px 18px; border-radius: 8px; border: none;
+        background: var(--accent); color: white; cursor: pointer; margin: 4px 6px 4px 0;
+    }
+    button.secondary { background: var(--muted); }
+    button:focus-visible { outline: 3px solid orange; outline-offset: 2px; }
+    #result {
+        font-size: 1.3rem; font-weight: bold; padding: 14px 18px;
+        border-radius: 10px; display: none; margin: 12px 0;
+    }
+    textarea {
+        width: 100%; min-height: 220px; font-family: Consolas, monospace; font-size: 0.9rem;
+        padding: 10px; border-radius: 6px; border: 1px solid var(--border);
+        background: var(--code); color: var(--text);
+    }
+    #loesung11 { display: none; }
+    ol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+    <h1>Übungsquiz 2 – Webentwicklung · 3AKIF</h1>
+    <p class="sub"><strong>10 Multiple-Choice-Fragen × 4 Punkte + 1 Freitextaufgabe × 15 Punkte = 55 Punkte</strong><br>
+        Kreuze bei jeder Frage <strong>alle zutreffenden Aussagen</strong> an. Für jede richtig angekreuzte
+        oder richtig frei gelassene Option bekommst du einen Punkt.</p>
+
+    <div id="quiz"></div>
+
+    <div id="result"></div>
+    <button id="check">Auswerten</button>
+    <button id="reset" class="secondary">Neu starten</button>
+
+    <!-- Freitextaufgabe -->
+    <section class="card">
+        <h2>11. Freitextaufgabe – Ein Feedback-Formular gestalten <span class="points">15 P</span></h2>
+        <p>Für die Kursseite soll ein Feedback-Formular entstehen. Schreibe das <strong>HTML und CSS</strong> und beantworte die Rechenfrage.</p>
+        <ol>
+            <li><strong>Formular (6 P)</strong> – Erstelle ein Formular, das seine Daten per <code>GET</code> an <code>/feedback</code> sendet.
+                Es enthält ein Textfeld für den Namen mit klickbarer Beschriftung. Der Name muss verpflichtend sein und unter dem Namen <code>vorname</code> übertragen werden.</li>
+            <li><strong>Bewertung (3 P)</strong> – Ergänze ein Dropdown mit den Optionen „gut“, „mittel“ und „schlecht“.
+                Die Auswahl soll unter dem Namen <code>bewertung</code> übertragen werden. Ergänze einen Button zum Absenden.</li>
+            <li><strong>Tastaturbedienung (3 P)</strong> – Gib dem Formular die Klasse <code>feedback</code>. Schreibe eine CSS-Regel,
+                die dem Namensfeld in diesem Formular einen <strong>blauen Rahmen</strong> (2px, durchgezogen) gibt, sobald es den Fokus hat.</li>
+            <li><strong>Einheiten (3 P)</strong> – Der Absende-Button hat <code>font-size: 1.25rem</code> und <code>padding: 0.75em</code>.
+                Die Wurzelschriftgröße beträgt <code>16px</code>. Berechne die Schriftgröße und das Padding pro Seite in Pixeln. Gib für beide Werte den Rechenweg an.</li>
+        </ol>
+        <p>Schreib deine Lösung hier hinein (oder in VS Code) und vergleiche dann mit der Musterlösung:</p>
+        <textarea placeholder="Dein HTML und CSS ..."></textarea>
+        <p><button id="toggle11" class="secondary">Musterlösung anzeigen</button></p>
+        <div id="loesung11">
+<pre><code>&lt;form class="feedback" action="/feedback" method="get"&gt;
+    &lt;label for="vorname"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="vorname" name="vorname" required&gt;
+
+    &lt;label for="bewertung"&gt;Bewertung:&lt;/label&gt;
+    &lt;select id="bewertung" name="bewertung"&gt;
+        &lt;option value="gut"&gt;gut&lt;/option&gt;
+        &lt;option value="mittel"&gt;mittel&lt;/option&gt;
+        &lt;option value="schlecht"&gt;schlecht&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;button type="submit"&gt;Absenden&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<pre><code>.feedback #vorname:focus {
+    border: 2px solid blue;
+}
+
+.feedback button {
+    font-size: 1.25rem;   /* 1.25 × 16px (Wurzelschriftgröße) = 20px */
+    padding: 0.75em;      /* 0.75 × 20px (eigene Schriftgröße)  = 15px pro Seite */
+}</code></pre>
+            <p><strong>Achtung, Fallen:</strong> <code>method="get"</code> (nicht post!) · <code>name="vorname"</code> wird gesendet, die <code>id</code> verbindet nur das Label ·
+                beim Padding mit <strong>20</strong> rechnen, nicht mit 16!</p>
+        </div>
+    </section>
+</main>
+
+<script>
+const fragen = [
+    {
+        titel: "Was ist nach dem Push auf GitHub?",
+        text: "Du änderst in <code>index.html</code> eine Überschrift, führst <code>git add index.html</code> und <code>git commit -m \"Überschrift\"</code> aus. Danach änderst du in derselben Datei noch einen Absatz und speicherst. Dann führst du <code>git push</code> aus.",
+        optionen: [
+            ["Auf GitHub ist die geänderte Überschrift zu sehen.", true],
+            ["Auf GitHub ist auch der geänderte Absatz zu sehen.", false],
+            ["<code>git status</code> zeigt <code>index.html</code> danach als geändert (modified) an.", true],
+            ["<code>git add</code> lädt die Datei bereits auf GitHub hoch.", false]
+        ],
+        erklaerung: "<code>git push</code> lädt nur <strong>Commits</strong> hoch. Der Absatz wurde nach dem Commit geändert, ist also in keinem Commit – darum nicht auf GitHub und <code>git status</code> zeigt die Datei als geändert. <code>git add</code> merkt nur lokal vor."
+    },
+    {
+        titel: "Welche HTML-Elemente passen?",
+        text: "Eine Schulseite hat oben ein Menü mit Links, einen Zeichensatz UTF-8 und eine Hauptüberschrift „Willkommen“.",
+        optionen: [
+            ["Die Menü-Links können in einem <code>&lt;nav&gt;</code> stehen.", true],
+            ["<code>&lt;meta charset=\"UTF-8\"&gt;</code> gehört in den <code>&lt;head&gt;</code>.", true],
+            ["Die Hauptüberschrift „Willkommen“ gehört in den <code>&lt;head&gt;</code>, weil sie ganz oben steht.", false],
+            ["Ein <code>&lt;footer&gt;</code> muss immer ganz oben auf der Seite stehen.", false]
+        ],
+        erklaerung: "Der <code>&lt;head&gt;</code> enthält nur <strong>unsichtbare</strong> Infos (title, meta, style). Sichtbare Überschriften gehören in den <code>&lt;body&gt;</code>, z. B. in einen <code>&lt;header&gt;</code>. <code>&lt;footer&gt;</code> ist der Fußbereich – also unten."
+    },
+    {
+        titel: "Welcher Absatz bekommt welche Farbe?",
+        code: '<div id="box">\n    <p class="hinweis">Hausübung bis Freitag</p>\n</div>\n<p class="hinweis">Test am Montag</p>',
+        code2: '#box p    { color: red; }\n.hinweis  { color: green; }',
+        optionen: [
+            ["„Hausübung bis Freitag“ erscheint rot.", true],
+            ["„Test am Montag“ erscheint grün.", true],
+            ["„Hausübung bis Freitag“ erscheint grün, weil <code>.hinweis</code> zuletzt steht.", false],
+            ["<code>#box p</code> ist spezifischer als <code>.hinweis</code>.", true]
+        ],
+        erklaerung: "Eine <strong>ID</strong> (#) ist viel spezifischer als eine Klasse. Darum gewinnt <code>#box p</code> beim ersten Absatz – auch wenn <code>.hinweis</code> später steht. Der zweite Absatz liegt nicht in <code>#box</code>, also gilt nur <code>.hinweis</code> → grün."
+    },
+    {
+        titel: "Was passiert beim Bedienen?",
+        code2: 'button:hover  { background-color: orange; }\nbutton:active { transform: scale(0.95); }\ninput:focus   { outline: 2px solid blue; }',
+        optionen: [
+            ["<code>:active</code> trifft zu, solange die Maustaste auf dem Button gedrückt ist.", true],
+            ["Springst du mit der Tabulatortaste in das Eingabefeld, bekommt es einen blauen Rahmen.", true],
+            ["<code>:hover</code> trifft zu, wenn man mit der Tabulatortaste auf den Button springt.", false],
+            ["Klickst du in das Eingabefeld, bekommt es ebenfalls einen blauen Rahmen.", true]
+        ],
+        erklaerung: "<code>:hover</code> = Maus ist darüber (nur Maus!). <code>:active</code> = gerade gedrückt. <code>:focus</code> = Element ist ausgewählt – egal ob per Tab-Taste oder per Klick."
+    },
+    {
+        titel: "Welcher Teil des Absatzes ändert sich?",
+        code: '<p class="tipp">Speichern nicht vergessen</p>\n<p>Normaler Text</p>',
+        code2: 'p.tipp::before    { content: "💡 "; }\np::first-letter   { font-size: 2em; }',
+        optionen: [
+            ["Vor „Speichern nicht vergessen“ erscheint eine Glühbirne.", true],
+            ["Hinter „Speichern nicht vergessen“ erscheint eine Glühbirne.", false],
+            ["Auch „Normaler Text“ bekommt eine Glühbirne.", false],
+            ["Das „N“ von „Normaler Text“ wird doppelt so groß.", true]
+        ],
+        erklaerung: "<code>::before</code> fügt etwas <strong>davor</strong> ein, <code>::after</code> dahinter. Die Regel gilt nur für <code>p.tipp</code>. <code>p::first-letter</code> gilt für <strong>alle</strong> Absätze."
+    },
+    {
+        titel: "Wie wirkt die Schriftfarbe?",
+        text: "Ein Text steht auf einer weißen Seite. Für ihn gilt <code>color: rgba(255, 0, 0, 0.5)</code>.",
+        optionen: [
+            ["Die Schrift ist rot und zu 50 % deckend.", true],
+            ["Der Hintergrund hinter dem Text ist zu 50 % deckend.", false],
+            ["Mit <code>rgba(255, 0, 0, 0)</code> wäre die Schrift unsichtbar.", true],
+            ["<code>rgb(255, 0, 0)</code> sieht gleich aus wie <code>rgba(255, 0, 0, 1)</code>.", true]
+        ],
+        erklaerung: "rgba = Rot, Grün, Blau, <strong>Alpha</strong> (Deckkraft von 0 bis 1). <code>color</code> betrifft nur die Schrift, nicht den Hintergrund. Alpha 0 = unsichtbar, Alpha 1 = voll deckend (wie rgb)."
+    },
+    {
+        titel: "Wie groß werden Schrift und Abstand?",
+        text: "Die Wurzelschriftgröße beträgt <code>16px</code>. Für eine Überschrift gilt <code>font-size: 2rem; margin-bottom: 0.75em;</code>.",
+        optionen: [
+            ["Die Schriftgröße beträgt <code>32px</code>.", true],
+            ["Der Abstand nach unten beträgt <code>12px</code>.", false],
+            ["Der Abstand nach unten beträgt <code>24px</code>.", true],
+            ["Wird die Wurzelschriftgröße <code>20px</code>, ist die Schrift <code>40px</code> groß.", true]
+        ],
+        erklaerung: "Schrift: 2 × 16px = 32px. Margin: <strong>em</strong> = eigene Schriftgröße → 0.75 × 32px = 24px (nicht × 16!). Bei 20px Wurzel: 2 × 20px = 40px, weil rem sich mitändert."
+    },
+    {
+        titel: "Wie breit ist die Box?",
+        code2: '.karte {\n    width: 300px;\n    padding: 20px;\n    border: 5px solid black;\n}',
+        text: "Es ist <strong>kein</strong> <code>box-sizing</code> angegeben (also Standard <code>content-box</code>).",
+        optionen: [
+            ["Zwischen den äußeren Rahmenkanten misst die Box <code>300px</code>.", false],
+            ["Zwischen den äußeren Rahmenkanten misst die Box <code>350px</code>.", true],
+            ["Mit <code>box-sizing: border-box</code> bleiben für den Inhalt <code>250px</code>.", true],
+            ["Mit <code>box-sizing: border-box</code> misst die Box außen <code>350px</code>.", false]
+        ],
+        erklaerung: "<strong>content-box</strong>: width ist nur der Inhalt → 300 + 2×20 + 2×5 = 350px. <strong>border-box</strong>: width ist die ganze Box → außen 300px, Inhalt 300 − 40 − 10 = 250px."
+    },
+    {
+        titel: "Welche Formulardaten werden übertragen?",
+        code: '<form action="/login" method="post">\n    <label for="user">Benutzer</label>\n    <input id="user" name="benutzer" required>\n    <button type="submit">Login</button>\n</form>',
+        optionen: [
+            ["Die Daten stehen nach dem Absenden in der URL.", false],
+            ["Der Server erhält den Wert unter dem Namen <code>benutzer</code>.", true],
+            ["Ist das Feld leer, kann das Formular nicht abgeschickt werden.", true],
+            ["Ein Klick auf „Benutzer“ fokussiert das Eingabefeld.", true]
+        ],
+        erklaerung: "<code>post</code> schickt die Daten <strong>nicht</strong> in der URL (das macht <code>get</code>). Gesendet wird der <code>name</code>, nicht die <code>id</code>. <code>required</code> verhindert leeres Absenden. <code>for=\"user\"</code> passt zu <code>id=\"user\"</code>."
+    },
+    {
+        titel: "Worauf bezieht sich die Breite?",
+        text: "Der Viewport ist <code>1200px</code> breit. Ein normaler Block liegt direkt in einem Container mit <code>800px</code> Inhaltsbreite. Der Block hat weder Padding noch Rahmen.",
+        optionen: [
+            ["Mit <code>width: 25%</code> wird der Block <code>200px</code> breit.", true],
+            ["Mit <code>width: 25vw</code> wird der Block <code>300px</code> breit.", true],
+            ["Mit <code>width: 25%</code> wird der Block <code>300px</code> breit.", false],
+            ["Mit <code>width: 100vw</code> wird der Block <code>800px</code> breit.", false]
+        ],
+        erklaerung: "<strong>%</strong> bezieht sich auf den <strong>Container</strong>: 25 % von 800 = 200px. <strong>vw</strong> bezieht sich auf das <strong>Browserfenster</strong>: 25 % von 1200 = 300px, 100vw = 1200px."
+    }
+];
+
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const quiz = document.getElementById("quiz");
+
+fragen.forEach((f, i) => {
+    const card = document.createElement("section");
+    card.className = "card";
+    let html = `<h2>${i + 1}. ${f.titel} <span class="points" id="p${i}">4 P</span></h2>`;
+    if (f.text) html += `<p>${f.text}</p>`;
+    if (f.code) html += `<pre><code>${esc(f.code)}</code></pre>`;
+    if (f.code2) html += `<pre><code>${esc(f.code2)}</code></pre>`;
+    f.optionen.forEach((o, j) => {
+        const buchstabe = "abcd"[j];
+        html += `<label class="opt"><input type="checkbox" name="f${i}" value="${j}">
+                 <span>${buchstabe}) ${o[0]}</span><span class="mark"></span></label>`;
+    });
+    html += `<div class="explain"><strong>Erklärung:</strong> ${f.erklaerung}</div>`;
+    card.innerHTML = html;
+    quiz.appendChild(card);
+});
+
+document.getElementById("check").addEventListener("click", () => {
+    let gesamt = 0;
+    document.querySelectorAll("#quiz .card").forEach((card, i) => {
+        let punkte = 0;
+        card.querySelectorAll("label.opt").forEach((label, j) => {
+            const angekreuzt = label.querySelector("input").checked;
+            const richtig = fragen[i].optionen[j][1];
+            const ok = angekreuzt === richtig;
+            if (ok) punkte++;
+            label.classList.remove("ok", "bad");
+            label.classList.add(ok ? "ok" : "bad");
+            label.querySelector(".mark").textContent =
+                (ok ? "✔ " : "✘ ") + (richtig ? "richtig" : "falsch");
+        });
+        card.classList.add("show");
+        document.getElementById("p" + i).textContent = punkte + " / 4 P";
+        gesamt += punkte;
+    });
+    const r = document.getElementById("result");
+    r.style.display = "block";
+    const prozent = Math.round(gesamt / 40 * 100);
+    r.style.background = prozent >= 50 ? "var(--ok-bg)" : "var(--bad-bg)";
+    r.textContent = `Ergebnis Multiple Choice: ${gesamt} / 40 Punkte (${prozent} %)` +
+        (prozent >= 88 ? " – Ausgezeichnet! 🎉" : prozent >= 63 ? " – Gut gemacht! 👍" : prozent >= 50 ? " – Bestanden, aber übe noch die roten Fragen." : " – Schau dir die Erklärungen genau an. 💪");
+    r.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+    document.querySelectorAll("#quiz input").forEach(inp => inp.checked = false);
+    document.querySelectorAll("#quiz label.opt").forEach(l => { l.classList.remove("ok", "bad"); l.querySelector(".mark").textContent = ""; });
+    document.querySelectorAll("#quiz .card").forEach((c, i) => { c.classList.remove("show"); document.getElementById("p" + i).textContent = "4 P"; });
+    document.getElementById("result").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("toggle11").addEventListener("click", e => {
+    const l = document.getElementById("loesung11");
+    const offen = l.style.display === "block";
+    l.style.display = offen ? "none" : "block";
+    e.target.textContent = offen ? "Musterlösung anzeigen" : "Musterlösung verstecken";
+});
+</script>
+</body>
+</html>
