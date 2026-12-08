@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter-Anmeldung</title>
+    <style>
+        .newsletter #email:focus{
+            background-color: lightgreen;
+        }
+        button{
+            font-size: 1.125rem;
+            padding: 0.5em 2em;
+        }
+        /*
+        Wurzelschriftgroesse=16px
+        also 1.125rem mal 16px= 18 px
+        und 0.5em oben/unten mal 18px = 9px oben/unten
+        
+        und 2em links/rechts mal 18px =36px links/rechts
+       
+        */
+    </style>
+</head>
+
+<body>
+    <form action="/newsletter" method="post" class="newsletter">
+
+        <h1>Newsletter-Anmeldung</h1>
+
+        <label for="email">E-mail:*</label>
+        <input type="email" id="email" name="mail" required>
+
+        <br><br>
+
+        <label for="rhythmus">Rhythmus:</label>
+        <input type="radio" name="rhythmus" value="taeglich">täglich
+        <input type="radio" name="rhythmus" value="woechentlich">wochentlich
+
+        <br><br>
+
+        <button type="submit">Absenden</button>
+
+
+
+
+
+
+
+
+    </form>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
