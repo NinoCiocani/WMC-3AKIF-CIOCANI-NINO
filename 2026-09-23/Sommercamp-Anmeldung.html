@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sommercamp - Anmeldung</title>
+    <style>
+        .anmeldung input:focus {
+            border: 2px solid blue;
+        }
+
+        .button:hover {
+            background-color: orange;
+        }
+
+        .button {
+            font-size: 1.5rem;
+            padding: 0.25em 1.5em;
+        }
+
+        /*
+        Wurzelschriftgoesse 16 px
+        also 1.5rem*16px=24pxschriftgroesse
+        und 0.25em oben/unten*24px Schriftgroessse=6px oben/unten Padding
+        und 1.5em links/recht*24px Schriftgroesse=36px links/rechts Padding
+        */
+    </style>
+</head>
+
+<body>
+
+    <form action="/sommercamp" method="post" class="anmeldung">
+
+        <h1>Anmeldung Sommercamp</h1>
+
+        <label for="vorname">Vorname:*</label>
+        <input type="text" id="vorname" name="Vorname" placeholder="z.B. Anna" required>
+        <br><br>
+
+        <label for="nachname">Nachname:*</label>
+        <input type="text" id="nachname" name="nachname" required>
+        <br><br>
+
+        <label for="mail">E-Mail:*</label>
+        <input type="email" id="mail" name="mail" required>
+        <br><br>
+
+        <label for="passwort">Passwort:*</label>
+        <input type="password" name="passwort" id="passwort" minlength="8" required>
+        <br><br>
+
+        <label for="tel">Telefon:</label>
+        <input type="tel" name="tel" id="tel" pattern="[0-9]{10,15}">
+        <br><br>
+
+        <label for="geburtsdatum">Geburtsdatum:</label>
+        <input type="date" id="geburtsdatum" name="geburtsdatum">
+        <br><br>
+
+        <label for="alter">Alter:*</label>
+        <input type="number" id="alter" name="alter"  min="10" max="18" required>
+        <br><br>
+
+        <span>Campwoche:</span>
+        <label for="w1">Woche 1</label>
+        <input type="radio" id="w1" name="woche" value="w1" checked>
+        <label for="w2">Woche 2</label>
+        <input type="radio" id="w2" name="woche" value="w2">
+        <label for="w3">Woche 3</label>
+        <input type="radio" id="w3" name="woche" value="w3">
+        <br><br>
+
+        <label for="aktivitaet">Aktivitäten:</label>
+        <input type="checkbox" name="aktivitaet" value="fussball">Fußball
+        <input type="checkbox" name="aktivitaet" value="schwimmen">Schwimmen
+        <input type="checkbox" name="aktivitaet" value="klettern">Klettern
+        <input type="checkbox" name="aktivitaet" value="basteln">Basteln
+        <br><br>
+
+        <label for="unterkunft">Unterkunft:</label>
+        <select name="unterkunft" id="unterkunft">
+            <option value="zelt">Zelt</option>
+            <option value="huette">Hütte</option>
+            <option value="zimmer">Zimmer</option>
+        </select>
+        <br><br>
+
+        <label for="essen">Essen</label>
+        <select name="essen" id="essen" multiple>
+            <option value="normal">normal</option>
+            <option value="vegetarisch">vegetarisch</option>
+            <option value="vegan">vegan</option>
+            <option value="glutenfrei">glutenfrei</option>
+        </select>
+        <br><br>
+
+        <label for="nachricht">Nachricht:</label>
+        <textarea name="nachricht" id="nachricht" placeholder="Allergien, Wünsche..." minlength="10"></textarea>
+        <br><br>
+
+        <label for="datenschutz">Datenschutz:</label>
+        <input type="checkbox" name="datenschutz" id="datenschutz" value="ja" required>
+        <br><br>
+
+        <input type="hidden" name="Sommercamp-Anmeldung" value="Sommercamp.html">
+
+        <button type="submit" class="button">Absenden</button>
+        <button type="reset">Zurücksetzen</button>
+
+
+
+
+
+
+
+    </form>
+
+</body>
+
+</html>
